@@ -4,5 +4,11 @@ Myapp
 {% endblock %}
 
 {% block content %}
-<h3 class="text-center mt-4">Welcome to myapp!</h3>
+<h3 class="text-center mt-4">Are you sure you want to delete?</h3>
+<form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Delete</button>
+</form>
+<a href="{% url 'tweet_list'%}"><button class="btn btn-success mt-2">Cancel</button></a>
+
 {% endblock %}

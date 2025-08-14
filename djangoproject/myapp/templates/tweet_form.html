@@ -4,5 +4,11 @@ Myapp
 {% endblock %}
 
 {% block content %}
-<h3 class="text-center mt-4">Welcome to myapp!</h3>
+{% if form.instance.pk %}Edit Form {% else %}Create Tweet{% endif %}
+<form method="POST" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class="btn btn-warning" type="submit">Submit</button>
+</form>
+<a href="{% url 'tweet_list' %}">Back to tweet list</a>
 {% endblock %}
