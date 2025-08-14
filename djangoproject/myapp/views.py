@@ -66,3 +66,11 @@ def register(request):
     else:
         form = UserRegistrationForm()
     return render(request, 'registration/register.html', {'form':form})
+
+def search(request):
+    query = request.GET['query']
+    print("🐍 File: myapp/views.py | Line: 72 | search ~ query",query)
+    allTweets = Tweet.objects.filter(text__icontains=query)
+    if request.method == 'GET':
+        return render(request, 'search.html', {'allTweets': allTweets})
+

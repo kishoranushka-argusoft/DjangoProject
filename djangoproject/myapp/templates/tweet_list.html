@@ -10,6 +10,7 @@ tweet list
     {% for tweet in tweets %}
     <div class="card" style="width: 18rem;">
         <img class="mt-2" src="{{tweet.photo.url}}" class="card-img-top" alt="...">
+        <p></p>
         <div class="card-body">
           <h5 class="card-title">{{tweet.user.username}}</h5>
           <p class="card-text">{{tweet.text}}</p>
